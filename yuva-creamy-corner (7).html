@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Yuva Creamy Corner 🍦</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800;900&display=swap');
+:root{--peach:#FFD6BA;--cream:#FFE8CD;--ivory:#FFF2EB;--blush:#FFDCDC;--amber:#D97A2B;--crimson:#C44A3A;--coral:#E36A6A;--orange:#DF760B;--glass:rgba(255,255,255,0.35);--glass-border:rgba(255,255,255,0.55);--shadow:0 8px 32px rgba(197,74,58,0.13);--shadow-lg:0 16px 48px rgba(197,74,58,0.18);}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Poppins',sans-serif;background:linear-gradient(135deg,#FFF2EB 0%,#FFE8CD 40%,#FFDCDC 100%);min-height:100vh;color:#3a1a10;overflow-x:hidden;}
+::-webkit-scrollbar{width:7px;}::-webkit-scrollbar-track{background:#FFE8CD;}::-webkit-scrollbar-thumb{background:var(--coral);border-radius:10px;}
+
+/* NAVBAR */
+#navbar{position:sticky;top:0;z-index:1000;background:rgba(255,240,230,0.82);backdrop-filter:blur(18px);border-bottom:1.5px solid var(--glass-border);transition:box-shadow .3s,background .3s;padding:0 1.5rem;}
+#navbar.scrolled{box-shadow:0 4px 24px rgba(197,74,58,0.18);background:rgba(255,230,210,0.95);}
+.nav-inner{max-width:1300px;margin:auto;display:flex;align-items:center;gap:1rem;height:64px;flex-wrap:wrap;}
+.nav-logo{font-size:1.3rem;font-weight:900;color:var(--crimson);white-space:nowrap;text-decoration:none;flex-shrink:0;}
+.nav-logo span{color:var(--amber);}
+.nav-links{display:flex;gap:.15rem;list-style:none;flex:1;flex-wrap:wrap;}
+.nav-links a{display:flex;align-items:center;gap:.3rem;padding:.4rem .75rem;border-radius:50px;text-decoration:none;color:#6b2c1e;font-weight:700;font-size:.82rem;transition:all .25s;white-space:nowrap;}
+.nav-links a:hover,.nav-links a.active{background:#DF711B;color:#fff;box-shadow:0 4px 14px rgba(223,113,27,.4);}
+.nav-search{display:flex;align-items:center;background:#DF760B;border-radius:50px;padding:.32rem .9rem;gap:.5rem;}
+.nav-search:focus-within{background:#c96508;box-shadow:0 0 0 3px rgba(223,118,11,.3);}
+.nav-search input{border:none;background:transparent;outline:none;font-family:'Poppins',sans-serif;font-size:.82rem;color:#FFE8CD;width:130px;font-weight:600;}
+.nav-search input::placeholder{color:#FFE8CD;opacity:.75;}
+.nav-search svg{color:#FFE8CD;flex-shrink:0;}
+.badge-pill{background:var(--crimson);color:#fff;border-radius:50%;font-size:.62rem;font-weight:800;padding:1px 5px;margin-left:-4px;vertical-align:top;display:inline-block;min-width:17px;text-align:center;line-height:15px;height:17px;transition:transform .2s;}
+
+/* HERO */
+#home{min-height:92vh;display:flex;align-items:center;position:relative;overflow:hidden;padding:4rem 2rem 3rem;}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 80% 50%,rgba(255,214,186,.7),transparent 70%),radial-gradient(ellipse 40% 60% at 10% 80%,rgba(255,220,220,.5),transparent 65%),linear-gradient(160deg,#FFF2EB,#FFE8CD 55%,#FFD6BA);z-index:0;}
+.hero-blob{position:absolute;border-radius:50%;filter:blur(60px);z-index:0;opacity:.5;animation:blobF 8s ease-in-out infinite alternate;}
+.hb1{width:380px;height:380px;background:#FFDCDC;top:-80px;right:10%;}
+.hb2{width:240px;height:240px;background:#FFD6BA;bottom:10%;left:5%;animation-delay:-3s;}
+.hb3{width:200px;height:200px;background:#ffe0b0;top:40%;right:25%;animation-delay:-6s;}
+@keyframes blobF{from{transform:scale(1) translateY(0);}to{transform:scale(1.12) translateY(-18px);}}
+.hero-inner{max-width:1200px;margin:auto;display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center;position:relative;z-index:1;width:100%;}
+.hero-text{animation:fadeUp .8s ease both;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px);}to{opacity:1;transform:none;}}
+.hero-badge{display:inline-flex;align-items:center;gap:.4rem;background:rgba(255,255,255,.55);border:1.5px solid rgba(217,122,43,.3);border-radius:50px;padding:.32rem .9rem;font-size:.76rem;font-weight:700;color:var(--amber);margin-bottom:1.1rem;backdrop-filter:blur(8px);letter-spacing:.5px;text-transform:uppercase;}
+.hero-title{font-size:clamp(2rem,5vw,3.5rem);font-weight:900;line-height:1.12;color:#2a0d05;margin-bottom:.8rem;}
+.hero-title .accent{color:var(--crimson);}
+.hero-sub{font-size:1.05rem;color:#7a3520;line-height:1.7;margin-bottom:1.4rem;font-weight:600;}
+.hero-stats{display:flex;gap:1rem;margin-bottom:1.6rem;flex-wrap:wrap;}
+.hstat{background:rgba(255,255,255,.5);border:1.5px solid rgba(217,122,43,.2);border-radius:14px;padding:.55rem .9rem;text-align:center;backdrop-filter:blur(6px);}
+.hstat-num{font-size:1.2rem;font-weight:900;color:var(--crimson);}
+.hstat-lbl{font-size:.65rem;font-weight:700;color:#8a4030;}
+.hero-cta{display:inline-flex;align-items:center;gap:.6rem;background:linear-gradient(135deg,var(--crimson),var(--coral));color:#fff;padding:.85rem 2rem;border-radius:50px;text-decoration:none;font-weight:800;font-size:.98rem;box-shadow:0 8px 28px rgba(196,74,58,.38);transition:all .28s;border:none;cursor:pointer;}
+.hero-cta:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 14px 38px rgba(196,74,58,.48);}
+.hero-pill{margin-top:1rem;display:inline-flex;align-items:center;gap:.5rem;background:rgba(255,255,255,.5);border:1.5px solid rgba(255,220,200,.8);border-radius:50px;padding:.38rem .9rem;font-size:.78rem;font-weight:700;color:#6b2c1e;backdrop-filter:blur(6px);}
+.hero-visual{display:flex;justify-content:center;align-items:center;position:relative;animation:fadeUp .9s .15s ease both;}
+.hero-plate{width:310px;height:310px;border-radius:50%;background:radial-gradient(ellipse at 35% 35%,#fff8f4,#FFE8CD 60%,#FFD6BA);box-shadow:0 20px 80px rgba(197,74,58,.22);display:flex;align-items:center;justify-content:center;font-size:8rem;animation:plateF 4s ease-in-out infinite;position:relative;z-index:2;flex-shrink:0;}
+@keyframes plateF{0%,100%{transform:translateY(0) rotate(-2deg);}50%{transform:translateY(-18px) rotate(2deg);}}
+.hfl{position:absolute;font-size:2rem;animation:flSpin 6s ease-in-out infinite;filter:drop-shadow(0 4px 8px rgba(197,74,58,.25));}
+@keyframes flSpin{0%,100%{transform:translateY(0) rotate(0deg);}50%{transform:translateY(-12px) rotate(15deg);}}
+
+/* MARQUEE */
+.marquee-wrap{background:linear-gradient(135deg,var(--crimson),var(--coral),var(--orange));color:#fff;padding:.8rem 0;overflow:hidden;}
+.marquee-track{display:flex;gap:2.5rem;animation:mq 24s linear infinite;white-space:nowrap;width:max-content;}
+.marquee-wrap:hover .marquee-track{animation-play-state:paused;}
+@keyframes mq{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+.mq-item{font-weight:700;font-size:.9rem;display:flex;align-items:center;gap:.5rem;}
+
+/* SECTIONS */
+section{padding:5rem 2rem;}
+.sec-inner{max-width:1200px;margin:auto;}
+.sec-label{display:inline-block;font-size:.7rem;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--amber);margin-bottom:.5rem;background:rgba(217,122,43,.1);padding:.28rem .8rem;border-radius:50px;}
+.sec-title{font-size:clamp(1.7rem,4vw,2.7rem);font-weight:900;color:#2a0d05;margin-bottom:.4rem;}
+.sec-sub{color:#8a4030;font-size:.95rem;margin-bottom:2rem;font-weight:600;}
+
+/* OFFERS */
+#offers{background:transparent;}
+.offers-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:1.3rem;}
+.offer-card{border-radius:22px;padding:1.5rem;display:flex;align-items:center;gap:1.1rem;box-shadow:var(--shadow);transition:transform .28s;}
+.offer-card:hover{transform:translateY(-5px);}
+.oc1{background:linear-gradient(135deg,#fff2e0,#ffe0b0);}
+.oc2{background:linear-gradient(135deg,#ffe0e0,#ffd0d0);}
+.oc3{background:linear-gradient(135deg,#e8f0ff,#d8e8ff);}
+.oc4{background:linear-gradient(135deg,#e8ffe0,#d0f0c0);}
+.offer-icon{font-size:2.8rem;flex-shrink:0;}
+.offer-title{font-weight:900;font-size:.95rem;color:#2a0d05;margin-bottom:.25rem;}
+.offer-desc{font-size:.78rem;color:#5a3020;font-weight:600;line-height:1.5;}
+.offer-tag{display:inline-block;background:var(--orange);color:#fff;font-size:.65rem;font-weight:800;padding:.18rem .65rem;border-radius:50px;margin-top:.5rem;cursor:pointer;transition:all .2s;}
+.offer-tag:hover{background:var(--crimson);}
+
+/* FILTER & SORT */
+.filter-tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.2rem;}
+.ftab{padding:.38rem .9rem;border-radius:50px;border:1.5px solid rgba(217,122,43,.3);background:rgba(255,255,255,.5);font-size:.78rem;font-weight:700;color:#6b2c1e;cursor:pointer;transition:all .22s;font-family:'Poppins',sans-serif;}
+.ftab.active,.ftab:hover{background:var(--orange);color:#fff;border-color:var(--orange);}
+.sort-bar{display:flex;align-items:center;gap:.8rem;margin-bottom:1.2rem;flex-wrap:wrap;}
+.sort-bar label{font-size:.8rem;font-weight:700;color:#6b2c1e;}
+.sort-sel{padding:.35rem .85rem;border-radius:50px;border:1.5px solid rgba(217,122,43,.3);background:rgba(255,255,255,.6);font-family:'Poppins',sans-serif;font-size:.8rem;font-weight:700;color:#3a1a10;cursor:pointer;outline:none;}
+.view-toggle{display:flex;gap:.4rem;margin-left:auto;}
+.vbtn{width:32px;height:32px;border-radius:9px;border:1.5px solid rgba(217,122,43,.3);background:rgba(255,255,255,.5);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:.95rem;transition:all .2s;}
+.vbtn.active,.vbtn:hover{background:var(--orange);border-color:var(--orange);}
+
+/* PRODUCTS */
+#icecreams{background:transparent;}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(225px,1fr));gap:1.5rem;}
+.pgrid.list-view{grid-template-columns:1fr;}
+.no-results{grid-column:1/-1;text-align:center;font-size:1.05rem;color:#9a5040;font-weight:700;padding:2rem;}
+.pcard{background:rgba(255,255,255,.48);backdrop-filter:blur(14px);border:1.5px solid var(--glass-border);border-radius:22px;padding:1.3rem;box-shadow:var(--shadow);transition:all .3s cubic-bezier(.34,1.56,.64,1);cursor:pointer;display:flex;flex-direction:column;gap:.65rem;position:relative;overflow:hidden;}
+.pcard:hover{transform:translateY(-8px) scale(1.02);box-shadow:var(--shadow-lg);border-color:rgba(217,122,43,.35);}
+.pgrid.list-view .pcard{flex-direction:row;align-items:center;gap:1.2rem;padding:.9rem 1.3rem;}
+.pgrid.list-view .pemoji{font-size:2.6rem;flex-shrink:0;}
+.pgrid.list-view .pname{text-align:left;}
+.pgrid.list-view .gram-sel{justify-content:flex-start;}
+.pgrid.list-view .pprice{text-align:left;}
+.pgrid.list-view .pactions{min-width:175px;}
+.cbadge{position:absolute;top:11px;left:11px;color:#fff;font-size:.6rem;font-weight:800;padding:.2rem .6rem;border-radius:50px;text-transform:uppercase;letter-spacing:.4px;}
+.cbadge.popular{background:linear-gradient(135deg,#e8a030,var(--orange));}
+.cbadge.new{background:linear-gradient(135deg,#2a9d2a,#4cbb4c);}
+.wlbtn{position:absolute;top:11px;right:11px;background:rgba(255,255,255,.7);border:none;border-radius:50%;width:30px;height:30px;display:flex;align-items:center;justify-content:center;font-size:.95rem;cursor:pointer;transition:all .22s;}
+.wlbtn:hover,.wlbtn.wled{background:var(--blush);transform:scale(1.18);}
+.pemoji{font-size:3.8rem;text-align:center;animation:floatI 3s ease-in-out infinite;display:block;filter:drop-shadow(0 6px 12px rgba(197,74,58,.18));}
+@keyframes floatI{0%,100%{transform:translateY(0);}50%{transform:translateY(-8px);}}
+.pcard:nth-child(2n) .pemoji{animation-delay:-1.5s;}
+.pcard:nth-child(3n) .pemoji{animation-delay:-1s;}
+.pname{font-size:1rem;font-weight:700;color:#2a0d05;text-align:center;}
+.prating{text-align:center;font-size:.75rem;color:#d4852a;font-weight:700;}
+.gram-sel{display:flex;gap:.35rem;justify-content:center;flex-wrap:wrap;}
+.gbtn{padding:.28rem .65rem;border-radius:50px;border:1.5px solid rgba(217,122,43,.3);background:rgba(255,255,255,.5);font-size:.72rem;font-weight:700;color:#6b2c1e;cursor:pointer;transition:all .2s;font-family:'Poppins',sans-serif;}
+.gbtn.active,.gbtn:hover{background:var(--amber);color:#fff;border-color:var(--amber);}
+.pprice{font-size:1.3rem;font-weight:800;color:var(--crimson);text-align:center;}
+.pprice span{font-size:.8rem;color:#9a5040;font-weight:600;}
+.pactions{display:grid;grid-template-columns:1fr 1fr;gap:.45rem;margin-top:.25rem;}
+.btn-bowl{padding:.5rem .35rem;border-radius:50px;border:2px solid var(--amber);background:transparent;color:var(--amber);font-weight:800;font-size:.74rem;cursor:pointer;transition:all .22s;font-family:'Poppins',sans-serif;}
+.btn-bowl:hover{background:var(--amber);color:#fff;}
+.btn-buy{padding:.5rem .35rem;border-radius:50px;border:none;background:linear-gradient(135deg,var(--crimson),var(--coral));color:#fff;font-weight:800;font-size:.74rem;cursor:pointer;transition:all .22s;font-family:'Poppins',sans-serif;}
+.btn-buy:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(196,74,58,.38);}
+
+/* WISHLIST */
+#wishlist{background:transparent;}
+.wl-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:1.1rem;}
+.wl-card{background:rgba(255,255,255,.5);border:1.5px solid var(--glass-border);border-radius:20px;padding:1rem;text-align:center;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:.45rem;animation:slideIn .3s ease;}
+.wl-icon{font-size:2.8rem;}
+.wl-name{font-weight:700;font-size:.88rem;color:#2a0d05;}
+.wl-price{font-weight:800;color:var(--crimson);font-size:.95rem;}
+.btn-wla{padding:.42rem .75rem;border-radius:50px;border:none;background:linear-gradient(135deg,var(--amber),var(--orange));color:#fff;font-weight:700;font-size:.72rem;cursor:pointer;font-family:'Poppins',sans-serif;transition:all .22s;}
+.btn-wla:hover{transform:translateY(-2px);}
+.btn-wlr{padding:.38rem .75rem;border-radius:50px;border:2px solid rgba(196,74,58,.3);background:transparent;color:var(--crimson);font-weight:700;font-size:.7rem;cursor:pointer;font-family:'Poppins',sans-serif;transition:all .22s;}
+.btn-wlr:hover{background:var(--crimson);color:#fff;}
+.wl-empty{text-align:center;padding:2rem;color:#a07060;font-weight:600;}
+
+/* CART */
+#cart{background:linear-gradient(135deg,rgba(255,220,186,.3),rgba(255,220,220,.2));}
+.cart-box{background:rgba(255,255,255,.45);backdrop-filter:blur(16px);border:1.5px solid var(--glass-border);border-radius:26px;padding:1.8rem;box-shadow:var(--shadow);min-height:180px;}
+.cart-empty{text-align:center;padding:2.5rem;color:#a07060;font-size:1rem;font-weight:600;}
+.cart-empty .big-icon{font-size:3.5rem;display:block;margin-bottom:.7rem;}
+.citem{display:flex;align-items:center;gap:.9rem;padding:.85rem .9rem;background:rgba(255,255,255,.5);border-radius:15px;margin-bottom:.65rem;border:1px solid rgba(255,220,200,.6);animation:slideIn .3s ease;}
+@keyframes slideIn{from{opacity:0;transform:translateX(-16px);}to{opacity:1;transform:none;}}
+.ci-icon{font-size:1.9rem;flex-shrink:0;}
+.ci-info{flex:1;}
+.ci-name{font-weight:800;color:#2a0d05;font-size:.92rem;}
+.ci-detail{font-size:.75rem;color:#9a5040;font-weight:600;}
+.ci-price{font-weight:800;color:var(--crimson);font-size:.95rem;white-space:nowrap;}
+.qty-row{display:flex;align-items:center;gap:.35rem;}
+.qbtn{width:25px;height:25px;border-radius:50%;border:1.5px solid rgba(217,122,43,.35);background:rgba(255,255,255,.6);cursor:pointer;font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:center;transition:all .2s;color:var(--amber);}
+.qbtn:hover{background:var(--amber);color:#fff;}
+.qval{font-weight:800;font-size:.88rem;min-width:20px;text-align:center;}
+.ci-remove{background:rgba(196,74,58,.1);border:none;border-radius:50%;width:28px;height:28px;cursor:pointer;color:var(--crimson);font-size:.9rem;display:flex;align-items:center;justify-content:center;transition:all .2s;flex-shrink:0;}
+.ci-remove:hover{background:var(--crimson);color:#fff;}
+.total-row{display:flex;justify-content:space-between;align-items:center;margin-top:1rem;padding:.9rem 1.1rem;background:linear-gradient(135deg,rgba(255,220,186,.5),rgba(255,200,200,.3));border-radius:14px;border:1.5px solid rgba(217,122,43,.2);}
+.total-lbl{font-weight:800;color:#4a1a0a;font-size:.95rem;}
+.total-val{font-size:1.4rem;font-weight:900;color:var(--crimson);}
+.coupon-row{display:flex;gap:.65rem;margin-top:.9rem;}
+.coupon-in{flex:1;padding:.58rem .9rem;border-radius:50px;border:1.5px solid rgba(217,122,43,.25);background:rgba(255,255,255,.6);font-family:'Poppins',sans-serif;font-size:.82rem;outline:none;color:#2a0d05;}
+.coupon-in:focus{border-color:var(--amber);background:#fff;}
+.btn-cpn{padding:.58rem 1.1rem;border-radius:50px;border:none;background:var(--orange);color:#fff;font-weight:800;font-size:.8rem;cursor:pointer;font-family:'Poppins',sans-serif;}
+.cpn-msg{font-size:.78rem;font-weight:700;margin-top:.35rem;padding-left:.5rem;}
+.cpn-msg.ok{color:green;}.cpn-msg.err{color:var(--crimson);}
+.pay-sec{margin-top:1.6rem;}
+.pay-title{font-weight:800;font-size:.95rem;color:#2a0d05;margin-bottom:.7rem;}
+.pay-opts{display:flex;gap:.7rem;flex-wrap:wrap;margin-bottom:1.1rem;}
+.popt{display:flex;align-items:center;gap:.45rem;padding:.55rem 1.1rem;border-radius:50px;border:2px solid rgba(217,122,43,.25);background:rgba(255,255,255,.5);cursor:pointer;font-weight:700;font-size:.82rem;color:#4a1a0a;transition:all .22s;font-family:'Poppins',sans-serif;user-select:none;}
+.popt.sel,.popt:hover{border-color:var(--amber);background:rgba(217,122,43,.1);color:var(--amber);}
+.btn-order{width:100%;padding:.95rem;border-radius:50px;border:none;background:linear-gradient(135deg,var(--crimson),var(--coral));color:#fff;font-weight:800;font-size:1rem;cursor:pointer;transition:all .28s;font-family:'Poppins',sans-serif;box-shadow:0 8px 24px rgba(196,74,58,.35);}
+.btn-order:hover{transform:translateY(-3px);box-shadow:0 14px 38px rgba(196,74,58,.45);}
+.order-thanks{text-align:center;font-size:1.25rem;font-weight:700;color:var(--crimson);padding:1.4rem;display:none;}
+
+/* TRACKING */
+#tracking{background:transparent;}
+.tbar{display:flex;align-items:flex-start;justify-content:center;margin:2.2rem 0 1.2rem;overflow-x:auto;padding:.8rem .5rem;}
+.tstep{display:flex;flex-direction:column;align-items:center;flex:1;min-width:85px;position:relative;}
+.tstep::after{content:'';position:absolute;top:25px;left:50%;width:100%;height:3px;background:rgba(217,122,43,.2);z-index:0;}
+.tstep:last-child::after{display:none;}
+.tstep.done::after{background:var(--amber);}
+.ticon{width:50px;height:50px;border-radius:50%;background:rgba(255,255,255,.55);border:2.5px solid rgba(217,122,43,.25);display:flex;align-items:center;justify-content:center;font-size:1.4rem;position:relative;z-index:1;transition:all .4s;backdrop-filter:blur(8px);}
+.tstep.done .ticon{background:linear-gradient(135deg,var(--amber),var(--coral));border-color:var(--amber);box-shadow:0 6px 20px rgba(217,122,43,.4);animation:tpulse 1.5s ease infinite alternate;}
+@keyframes tpulse{from{box-shadow:0 6px 20px rgba(217,122,43,.4);}to{box-shadow:0 6px 30px rgba(217,122,43,.65),0 0 0 8px rgba(217,122,43,.1);}}
+.tlabel{font-size:.72rem;font-weight:700;color:#7a3520;margin-top:.45rem;text-align:center;}
+.tstep.done .tlabel{color:var(--amber);}
+#tracking-status{text-align:center;font-size:.88rem;font-weight:700;color:#9a5040;margin-top:.5rem;min-height:1.3rem;}
+
+/* FEEDBACK */
+.fb-box{background:rgba(255,255,255,.45);backdrop-filter:blur(16px);border:1.5px solid var(--glass-border);border-radius:26px;padding:1.8rem;box-shadow:var(--shadow);}
+.stars-row{display:flex;gap:.45rem;margin-bottom:.9rem;}
+.star{font-size:2.1rem;cursor:pointer;transition:all .2s;filter:grayscale(1);user-select:none;}
+.star.filled{filter:grayscale(0);transform:scale(1.15);}
+.star:hover{transform:scale(1.25);filter:grayscale(0);}
+.fb-name{width:100%;padding:.65rem 1rem;border-radius:50px;border:1.5px solid rgba(217,122,43,.25);background:rgba(255,255,255,.6);font-family:'Poppins',sans-serif;font-size:.88rem;color:#2a0d05;margin-bottom:.65rem;outline:none;transition:all .2s;}
+.fb-name:focus{border-color:var(--amber);background:#fff;}
+.fb-text{width:100%;padding:.85rem 1rem;border-radius:15px;border:1.5px solid rgba(217,122,43,.25);background:rgba(255,255,255,.6);font-family:'Poppins',sans-serif;font-size:.9rem;color:#2a0d05;resize:vertical;min-height:85px;margin-bottom:.9rem;outline:none;transition:all .2s;}
+.fb-text:focus{border-color:var(--amber);box-shadow:0 0 0 3px rgba(217,122,43,.15);background:#fff;}
+.btn-fb{padding:.7rem 1.8rem;border-radius:50px;border:none;background:linear-gradient(135deg,var(--amber),var(--coral));color:#fff;font-weight:800;font-size:.92rem;cursor:pointer;transition:all .25s;font-family:'Poppins',sans-serif;box-shadow:0 6px 18px rgba(217,122,43,.35);}
+.btn-fb:hover{transform:translateY(-2px);}
+.reviews-list{margin-top:1.8rem;display:flex;flex-direction:column;gap:.75rem;}
+.rcard{background:rgba(255,255,255,.5);border:1px solid rgba(255,220,200,.6);border-radius:15px;padding:.9rem 1.1rem;animation:slideIn .3s ease;}
+.r-head{display:flex;justify-content:space-between;align-items:center;}
+.r-author{font-weight:800;font-size:.85rem;color:#2a0d05;}
+.r-stars{font-size:.85rem;}
+.r-text{font-size:.85rem;color:#4a1a0a;margin-top:.28rem;font-weight:600;}
+.r-time{font-size:.7rem;color:#b07060;margin-top:.2rem;}
+
+/* CONTACT */
+#contact{background:linear-gradient(135deg,rgba(255,220,186,.2),rgba(255,220,220,.15));}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:start;}
+.contact-info{display:flex;flex-direction:column;gap:.9rem;}
+.cinfo-item{display:flex;align-items:center;gap:.9rem;background:rgba(255,255,255,.5);border:1.5px solid var(--glass-border);border-radius:16px;padding:.9rem 1.1rem;box-shadow:var(--shadow);}
+.ci-ico{font-size:1.8rem;flex-shrink:0;}
+.ci-lbl{font-size:.7rem;font-weight:700;color:#9a5040;text-transform:uppercase;letter-spacing:.5px;}
+.ci-val{font-weight:700;color:#2a0d05;font-size:.88rem;}
+.cf-box{background:rgba(255,255,255,.45);backdrop-filter:blur(16px);border:1.5px solid var(--glass-border);border-radius:22px;padding:1.6rem;box-shadow:var(--shadow);}
+.cf-box h3{font-weight:800;font-size:1rem;color:#2a0d05;margin-bottom:1.1rem;}
+.cf-in{width:100%;padding:.65rem .9rem;border-radius:13px;border:1.5px solid rgba(217,122,43,.25);background:rgba(255,255,255,.6);font-family:'Poppins',sans-serif;font-size:.85rem;color:#2a0d05;margin-bottom:.65rem;outline:none;transition:all .2s;}
+.cf-in:focus{border-color:var(--amber);background:#fff;}
+.cf-ta{min-height:75px;resize:vertical;}
+.btn-cf{width:100%;padding:.75rem;border-radius:50px;border:none;background:linear-gradient(135deg,var(--orange),var(--coral));color:#fff;font-weight:800;font-size:.92rem;cursor:pointer;font-family:'Poppins',sans-serif;transition:all .25s;box-shadow:0 6px 18px rgba(223,118,11,.35);}
+.btn-cf:hover{transform:translateY(-2px);}
+
+/* TOAST */
+#toast-container{position:fixed;bottom:2rem;right:2rem;z-index:9999;display:flex;flex-direction:column;gap:.55rem;pointer-events:none;}
+.toast{background:linear-gradient(135deg,#2a0d05,#4a1a0a);border:1.5px solid rgba(217,122,43,.5);border-radius:15px;padding:.85rem 1.3rem;font-weight:700;font-size:.9rem;color:#FFE8CD;box-shadow:0 8px 32px rgba(0,0,0,.45);animation:tIn .35s cubic-bezier(.34,1.56,.64,1) both;pointer-events:auto;min-width:230px;}
+.toast.hiding{animation:tOut .4s ease forwards;}
+@keyframes tIn{from{opacity:0;transform:translateX(60px) scale(.85);}to{opacity:1;transform:none;}}
+@keyframes tOut{from{opacity:1;transform:none;}to{opacity:0;transform:translateX(60px) scale(.85);}}
+
+/* SCROLL TOP */
+#scroll-top{position:fixed;bottom:2rem;left:2rem;width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--crimson),var(--coral));color:#fff;border:none;font-size:1.1rem;cursor:pointer;box-shadow:0 6px 20px rgba(196,74,58,.4);transition:all .3s;display:none;align-items:center;justify-content:center;z-index:999;}
+#scroll-top.show{display:flex;}
+#scroll-top:hover{transform:translateY(-4px);}
+
+/* EXIT MODAL */
+#exit-overlay{display:none;position:fixed;inset:0;background:rgba(60,20,10,.55);backdrop-filter:blur(6px);z-index:99999;align-items:center;justify-content:center;}
+#exit-overlay.open{display:flex;}
+.exit-modal{background:linear-gradient(145deg,#FFF2EB,#FFE8CD);border:2px solid rgba(217,122,43,.3);border-radius:26px;padding:2.4rem 2rem;max-width:390px;width:90%;text-align:center;box-shadow:0 24px 80px rgba(60,20,10,.35);animation:mPop .4s cubic-bezier(.34,1.56,.64,1);}
+@keyframes mPop{from{opacity:0;transform:scale(.7);}to{opacity:1;transform:scale(1);}}
+.exit-modal .eicon{font-size:3.8rem;display:block;margin-bottom:.9rem;}
+.exit-modal h2{font-size:1.4rem;color:#2a0d05;margin-bottom:.55rem;font-weight:900;}
+.exit-modal p{color:#7a3520;font-weight:600;margin-bottom:1.6rem;line-height:1.6;font-size:.95rem;}
+.exit-btns{display:flex;gap:.75rem;justify-content:center;flex-wrap:wrap;}
+.btn-stay{padding:.7rem 1.7rem;border-radius:50px;border:none;background:linear-gradient(135deg,var(--crimson),var(--coral));color:#fff;font-weight:800;font-size:.92rem;cursor:pointer;font-family:'Poppins',sans-serif;transition:all .22s;}
+.btn-stay:hover{transform:translateY(-2px);}
+.btn-leave{padding:.7rem 1.7rem;border-radius:50px;border:2px solid rgba(100,50,30,.3);background:transparent;color:#6b2c1e;font-weight:700;font-size:.92rem;cursor:pointer;font-family:'Poppins',sans-serif;transition:all .22s;}
+.btn-leave:hover{background:rgba(100,50,30,.08);}
+
+/* FOOTER */
+footer{background:linear-gradient(135deg,#3a1208,#5a1a10);color:rgba(255,230,210,.9);padding:3rem 2rem 2rem;}
+.footer-inner{max-width:1200px;margin:auto;}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr;gap:2rem;margin-bottom:2rem;}
+.fbrand strong{font-size:1.15rem;color:var(--peach);}
+.fbrand p{font-size:.84rem;color:rgba(255,210,180,.7);margin-top:.5rem;line-height:1.6;}
+.fsocial{display:flex;gap:.6rem;margin-top:.8rem;}
+.sbtn{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.1);border:1px solid rgba(255,200,160,.2);display:flex;align-items:center;justify-content:center;font-size:.95rem;cursor:pointer;transition:all .22s;text-decoration:none;}
+.sbtn:hover{background:var(--orange);}
+.fcol h4{font-weight:800;color:var(--peach);margin-bottom:.75rem;font-size:.88rem;}
+.fcol ul{list-style:none;display:flex;flex-direction:column;gap:.38rem;}
+.fcol ul li a{font-size:.8rem;color:rgba(255,210,180,.7);text-decoration:none;transition:color .2s;}
+.fcol ul li a:hover{color:var(--peach);}
+.footer-bottom{border-top:1px solid rgba(255,200,160,.2);padding-top:1.4rem;text-align:center;font-size:.8rem;color:rgba(255,200,160,.5);}
+
+/* RESPONSIVE */
+@media(max-width:900px){.footer-top{grid-template-columns:1fr 1fr;}.contact-grid{grid-template-columns:1fr;}}
+@media(max-width:768px){.hero-inner{grid-template-columns:1fr;text-align:center;}.hero-visual{order:-1;}.hero-plate{width:210px;height:210px;font-size:5.5rem;}.nav-inner{height:auto;padding:.65rem 0;flex-wrap:wrap;gap:.5rem;}.nav-links{gap:0;}.pgrid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));}.footer-top{grid-template-columns:1fr;}.hero-stats{justify-content:center;}.wl-grid{grid-template-columns:repeat(auto-fill,minmax(155px,1fr));}}
+@media(max-width:480px){.nav-links a{padding:.32rem .5rem;font-size:.76rem;}section{padding:3.2rem 1.2rem;}}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a class="nav-logo" href="#home">🍦 Yuva <span>Creamy</span> Corner</a>
+    <ul class="nav-links">
+      <li><a href="#home" data-section="home">🏠 Home</a></li>
+      <li><a href="#icecreams" data-section="icecreams">🍨 Ice Creams</a></li>
+      <li><a href="#offers" data-section="offers">🎁 Offers</a></li>
+      <li><a href="#wishlist" data-section="wishlist">❤️ Wishlist <span id="wl-count" class="badge-pill" style="display:none">0</span></a></li>
+      <li><a href="#cart" data-section="cart">🛒 Cart <span id="nav-count" class="badge-pill" style="display:none">0</span></a></li>
+      <li><a href="#tracking" data-section="tracking">📦 Tracking</a></li>
+      <li><a href="#contact" data-section="contact">📞 Contact</a></li>
+    </ul>
+    <div class="nav-search">
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" id="search-input" placeholder="Search ice creams…" aria-label="Search">
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-blob hb1"></div>
+  <div class="hero-blob hb2"></div>
+  <div class="hero-blob hb3"></div>
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="hero-badge">🌟 Erode's Favourite Ice Cream Shop</div>
+      <h1 class="hero-title">Beat the heat with<br><span class="accent">sweet treat 🍦</span></h1>
+      <p class="hero-sub">Delicious Ice Creams Delivered in 10 Minutes!</p>
+      <div class="hero-stats">
+        <div class="hstat"><div class="hstat-num">25+</div><div class="hstat-lbl">Flavours</div></div>
+        <div class="hstat"><div class="hstat-num">10 min</div><div class="hstat-lbl">Delivery</div></div>
+        <div class="hstat"><div class="hstat-num">5000+</div><div class="hstat-lbl">Customers</div></div>
+        <div class="hstat"><div class="hstat-num">4.9⭐</div><div class="hstat-lbl">Rating</div></div>
+      </div>
+      <a href="#icecreams" class="hero-cta">🛒 Order Now</a>
+      <div class="hero-pill">🚚 10-Minute Guaranteed Delivery &nbsp;·&nbsp; 🌿 100% Fresh Daily</div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-plate">🍨</div>
+      <span class="hfl" style="top:-10px;right:20px;animation-delay:-1s;font-size:2.5rem">🍦</span>
+      <span class="hfl" style="bottom:20px;left:0;animation-delay:-3s;font-size:1.9rem">🍧</span>
+      <span class="hfl" style="top:70px;left:-20px;animation-delay:-5s;font-size:1.7rem">🍡</span>
+      <span class="hfl" style="bottom:60px;right:-10px;animation-delay:-2s;font-size:1.9rem">🧁</span>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span class="mq-item">🚚 10 Min Delivery</span><span class="mq-item">🍦 25+ Flavours</span>
+    <span class="mq-item">🎁 Free Cone Above ₹300</span><span class="mq-item">⭐ 4.9 Star Rating</span>
+    <span class="mq-item">🌿 Fresh Daily</span><span class="mq-item">💝 Made with Love in Erode</span>
+    <span class="mq-item">🥣 Build Your Own Bowl</span><span class="mq-item">❄️ Always Chilled Fresh</span>
+    <span class="mq-item">🚚 10 Min Delivery</span><span class="mq-item">🍦 25+ Flavours</span>
+    <span class="mq-item">🎁 Free Cone Above ₹300</span><span class="mq-item">⭐ 4.9 Star Rating</span>
+    <span class="mq-item">🌿 Fresh Daily</span><span class="mq-item">💝 Made with Love in Erode</span>
+    <span class="mq-item">🥣 Build Your Own Bowl</span><span class="mq-item">❄️ Always Chilled Fresh</span>
+  </div>
+</div>
+
+<!-- OFFERS -->
+<section id="offers">
+  <div class="sec-inner">
+    <div class="sec-label">Hot Deals</div>
+    <h2 class="sec-title">Today's Special Offers 🎁</h2>
+    <p class="sec-sub">Grab these limited-time deals before they melt away!</p>
+    <div class="offers-grid">
+      <div class="offer-card oc1"><div class="offer-icon">🎉</div><div><div class="offer-title">Welcome Offer</div><div class="offer-desc">10% off on your first order. Tap code to apply!</div><div class="offer-tag" onclick="applyCode('WELCOME10')">WELCOME10 — Tap to Apply</div></div></div>
+      <div class="offer-card oc2"><div class="offer-icon">🍦</div><div><div class="offer-title">Free Cone Deal</div><div class="offer-desc">Order above ₹300 and get a free vanilla cone added!</div><div class="offer-tag">Auto Applied ✓</div></div></div>
+      <div class="offer-card oc3"><div class="offer-icon">👨‍👩‍👧‍👦</div><div><div class="offer-title">Family Pack</div><div class="offer-desc">Buy 4 scoops and get ₹50 off on your total!</div><div class="offer-tag" onclick="applyCode('FAMILY50')">FAMILY50 — Tap to Apply</div></div></div>
+      <div class="offer-card oc4"><div class="offer-icon">🌙</div><div><div class="offer-title">Night Owl Special</div><div class="offer-desc">Order after 8 PM and enjoy 15% off all scoops!</div><div class="offer-tag" onclick="applyCode('NIGHT15')">NIGHT15 — Tap to Apply</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ICE CREAMS -->
+<section id="icecreams">
+  <div class="sec-inner">
+    <div class="sec-label">Our Menu</div>
+    <h2 class="sec-title">Pick Your Favourite Scoop 🍨</h2>
+    <p class="sec-sub">Choose your flavour, pick your size, and we'll deliver it chilled!</p>
+    <div class="filter-tabs">
+      <button class="ftab active" onclick="filterCat('all',this)">🍽️ All</button>
+      <button class="ftab" onclick="filterCat('fruity',this)">🍓 Fruity</button>
+      <button class="ftab" onclick="filterCat('chocolate',this)">🍫 Chocolate</button>
+      <button class="ftab" onclick="filterCat('classic',this)">🍦 Classic</button>
+      <button class="ftab" onclick="filterCat('special',this)">✨ Special</button>
+    </div>
+    <div class="sort-bar">
+      <label>Sort:</label>
+      <select class="sort-sel" id="sort-sel" onchange="sortP()">
+        <option value="default">Default</option>
+        <option value="price-asc">Price ↑</option>
+        <option value="price-desc">Price ↓</option>
+        <option value="name">A–Z</option>
+        <option value="rating">Top Rated</option>
+      </select>
+      <div class="view-toggle">
+        <button class="vbtn active" id="gbtn" onclick="setView('grid')" title="Grid">⊞</button>
+        <button class="vbtn" id="lbtn" onclick="setView('list')" title="List">☰</button>
+      </div>
+    </div>
+    <div class="pgrid" id="pgrid"></div>
+  </div>
+</section>
+
+<!-- WISHLIST -->
+<section id="wishlist">
+  <div class="sec-inner">
+    <div class="sec-label">Saved</div>
+    <h2 class="sec-title">My Wishlist ❤️</h2>
+    <p class="sec-sub">Your saved favourites — add them to bowl anytime!</p>
+    <div class="wl-grid" id="wl-grid"><div class="wl-empty">❤️ No favourites yet! Hit the 🤍 heart on any ice cream card.</div></div>
+  </div>
+</section>
+
+<!-- CART -->
+<section id="cart">
+  <div class="sec-inner">
+    <div class="sec-label">Your Bowl</div>
+    <h2 class="sec-title">My Ice Cream Bowl 🛒</h2>
+    <p class="sec-sub">Review your picks before placing the order.</p>
+    <div class="cart-box">
+      <div id="cart-wrap"><div class="cart-empty"><span class="big-icon">🍦</span>Your bowl is empty! Add some scoops above.</div></div>
+      <div id="cart-footer" style="display:none">
+        <div class="total-row"><span class="total-lbl">Subtotal</span><span class="total-val" id="c-subtotal">₹0</span></div>
+        <div class="coupon-row">
+          <input class="coupon-in" id="coupon-in" placeholder="Enter coupon code…"/>
+          <button class="btn-cpn" onclick="applyCoupon()">Apply</button>
+        </div>
+        <div id="cpn-msg" class="cpn-msg"></div>
+        <div class="total-row" id="disc-row" style="display:none"><span class="total-lbl">🎉 Discount</span><span class="total-val" id="c-disc" style="color:green">-₹0</span></div>
+        <div class="total-row"><span class="total-lbl">Total</span><span class="total-val" id="c-total">₹0</span></div>
+        <div class="pay-sec">
+          <div class="pay-title">💳 Payment Method</div>
+          <div class="pay-opts">
+            <label class="popt sel" id="pay-cod" onclick="selectPay('cod')">💵 Cash on Delivery</label>
+            <label class="popt" id="pay-upi" onclick="selectPay('upi')">📱 UPI</label>
+            <label class="popt" id="pay-card" onclick="selectPay('card')">💳 Credit Card</label>
+          </div>
+          <button class="btn-order" onclick="placeOrder()">🎉 Place Order</button>
+        </div>
+        <div class="order-thanks" id="order-thanks">Thank you! Visit us again 💖</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRACKING -->
+<section id="tracking">
+  <div class="sec-inner">
+    <div class="sec-label">Live Status</div>
+    <h2 class="sec-title">Order Tracking 📦</h2>
+    <p class="sec-sub">Watch your ice cream's journey in real-time!</p>
+    <div class="tbar">
+      <div class="tstep" id="step-0"><div class="ticon">📝</div><div class="tlabel">Order Placed</div></div>
+      <div class="tstep" id="step-1"><div class="ticon">👨‍🍳</div><div class="tlabel">Preparing</div></div>
+      <div class="tstep" id="step-2"><div class="ticon">🛵</div><div class="tlabel">Out for Delivery</div></div>
+      <div class="tstep" id="step-3"><div class="ticon">🎉</div><div class="tlabel">Delivered</div></div>
+    </div>
+    <div id="tracking-status"></div>
+  </div>
+</section>
+
+<!-- FEEDBACK -->
+<section id="feedback" style="background:transparent">
+  <div class="sec-inner">
+    <div class="sec-label">Reviews</div>
+    <h2 class="sec-title">Share Your Thoughts ⭐</h2>
+    <p class="sec-sub">We love hearing from our customers!</p>
+    <div class="fb-box">
+      <input class="fb-name" id="fb-name" placeholder="Your name (optional)…"/>
+      <div class="stars-row">
+        <span class="star" onclick="setRating(1)">⭐</span>
+        <span class="star" onclick="setRating(2)">⭐</span>
+        <span class="star" onclick="setRating(3)">⭐</span>
+        <span class="star" onclick="setRating(4)">⭐</span>
+        <span class="star" onclick="setRating(5)">⭐</span>
+      </div>
+      <textarea class="fb-text" id="fb-text" placeholder="Write your experience here…"></textarea>
+      <button class="btn-fb" onclick="submitFeedback()">Submit Review ✨</button>
+      <div class="reviews-list" id="reviews-list"></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="sec-inner">
+    <div class="sec-label">Get in Touch</div>
+    <h2 class="sec-title">Contact Us 📞</h2>
+    <p class="sec-sub">We'd love to hear from you. Reach out anytime!</p>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="cinfo-item"><div class="ci-ico">📍</div><div><div class="ci-lbl">Address</div><div class="ci-val">288, Pallipalayam, Erode, Tamil Nadu - 638006</div></div></div>
+        <div class="cinfo-item"><div class="ci-ico">📞</div><div><div class="ci-lbl">Phone</div><div class="ci-val">+91 9876543210</div></div></div>
+        <div class="cinfo-item"><div class="ci-ico">🕐</div><div><div class="ci-lbl">Hours</div><div class="ci-val">10:00 AM – 08:00 PM (All Days)</div></div></div>
+        <div class="cinfo-item"><div class="ci-ico">📧</div><div><div class="ci-lbl">Email</div><div class="ci-val">hello@yuvacreamycorner.in</div></div></div>
+        <div class="cinfo-item"><div class="ci-ico">🛵</div><div><div class="ci-lbl">Delivery Radius</div><div class="ci-val">Within 5 km — 10 min guaranteed!</div></div></div>
+      </div>
+      <div class="cf-box">
+        <h3>💌 Send us a message</h3>
+        <input class="cf-in" id="cf-name" placeholder="Your Name"/>
+        <input class="cf-in" id="cf-phone" placeholder="Phone Number"/>
+        <textarea class="cf-in cf-ta" id="cf-msg" placeholder="Your message…"></textarea>
+        <button class="btn-cf" onclick="sendContact()">Send Message 🚀</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="fbrand">
+        <strong>🍦 Yuva Creamy Corner</strong>
+        <p>Erode's most loved ice cream destination since 2018. Fresh scoops, 10-minute delivery, and smiles guaranteed!</p>
+        <div class="fsocial">
+          <a class="sbtn" href="#" title="Instagram">📸</a>
+          <a class="sbtn" href="#" title="Facebook">👍</a>
+          <a class="sbtn" href="#" title="WhatsApp">💬</a>
+          <a class="sbtn" href="#" title="YouTube">▶️</a>
+        </div>
+      </div>
+      <div class="fcol">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#home">🏠 Home</a></li>
+          <li><a href="#icecreams">🍨 Ice Creams</a></li>
+          <li><a href="#offers">🎁 Offers</a></li>
+          <li><a href="#wishlist">❤️ Wishlist</a></li>
+          <li><a href="#cart">🛒 Cart</a></li>
+          <li><a href="#tracking">📦 Tracking</a></li>
+        </ul>
+      </div>
+      <div class="fcol">
+        <h4>Info</h4>
+        <ul>
+          <li><a href="#contact">📞 Contact</a></li>
+          <li><a href="#feedback">⭐ Reviews</a></li>
+          <li><a href="#">🔒 Privacy Policy</a></li>
+          <li><a href="#">📄 Terms of Use</a></li>
+          <li><a href="#">🚚 Delivery Info</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">Made with ❤️ in Erode &nbsp;·&nbsp; © 2026 Yuva Creamy Corner. All rights reserved.</div>
+  </div>
+</footer>
+
+<div id="toast-container"></div>
+<button id="scroll-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Back to top">↑</button>
+
+<div id="exit-overlay">
+  <div class="exit-modal">
+    <span class="eicon">🥺</span>
+    <h2>Did you really want to leave us?</h2>
+    <p>Your ice creams are waiting! Don't leave without grabbing a scoop. 🍦</p>
+    <div class="exit-btns">
+      <button class="btn-stay" onclick="stayOnPage()">No, I won't leave 💖</button>
+      <button class="btn-leave" onclick="leaveForReal()">Yes, Exit</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// DATA
+const iceData = [
+  {id:1,  name:"Mango Bliss",          emoji:"🥭", cat:"fruity",    rating:4.8, badge:"popular", base:{"150g":75,  "200g":100, "250g":130}},
+  {id:2,  name:"Strawberry Dream",      emoji:"🍓", cat:"fruity",    rating:4.7, badge:"popular", base:{"150g":80,  "200g":110, "250g":140}},
+  {id:3,  name:"Choco Fudge",           emoji:"🍫", cat:"chocolate", rating:4.9, badge:"popular", base:{"150g":90,  "200g":120, "250g":155}},
+  {id:4,  name:"Vanilla Royal",         emoji:"🍦", cat:"classic",   rating:4.5, badge:"",        base:{"150g":65,  "200g":90,  "250g":115}},
+  {id:5,  name:"Butterscotch Swirl",    emoji:"🍯", cat:"classic",   rating:4.6, badge:"",        base:{"150g":85,  "200g":115, "250g":145}},
+  {id:6,  name:"Pista Paradise",        emoji:"🌱", cat:"classic",   rating:4.7, badge:"",        base:{"150g":95,  "200g":130, "250g":165}},
+  {id:7,  name:"Rose Gulab",            emoji:"🌹", cat:"special",   rating:4.8, badge:"new",     base:{"150g":80,  "200g":108, "250g":135}},
+  {id:8,  name:"Tender Coconut",        emoji:"🥥", cat:"special",   rating:4.6, badge:"",        base:{"150g":85,  "200g":115, "250g":148}},
+  {id:9,  name:"Blue Berry Blaze",      emoji:"🫐", cat:"fruity",    rating:4.7, badge:"",        base:{"150g":90,  "200g":120, "250g":155}},
+  {id:10, name:"Orange Sorbet",         emoji:"🍊", cat:"fruity",    rating:4.4, badge:"",        base:{"150g":70,  "200g":95,  "250g":120}},
+  {id:11, name:"Black Currant",         emoji:"🍇", cat:"fruity",    rating:4.5, badge:"",        base:{"150g":90,  "200g":120, "250g":155}},
+  {id:12, name:"Caramel Crunch",        emoji:"🍮", cat:"classic",   rating:4.8, badge:"popular", base:{"150g":95,  "200g":125, "250g":160}},
+  {id:13, name:"Kesar Pista",           emoji:"🌾", cat:"special",   rating:4.9, badge:"popular", base:{"150g":105, "200g":140, "250g":175}},
+  {id:14, name:"Lychee Frost",          emoji:"🍈", cat:"fruity",    rating:4.5, badge:"new",     base:{"150g":85,  "200g":115, "250g":148}},
+  {id:15, name:"Choco Chip Mint",       emoji:"🍃", cat:"chocolate", rating:4.6, badge:"",        base:{"150g":95,  "200g":128, "250g":162}},
+  {id:16, name:"Watermelon Chill",      emoji:"🍉", cat:"fruity",    rating:4.4, badge:"new",     base:{"150g":75,  "200g":100, "250g":128}},
+  {id:17, name:"Rabri Malai",           emoji:"🥛", cat:"special",   rating:4.8, badge:"popular", base:{"150g":100, "200g":135, "250g":170}},
+  {id:18, name:"Coffee Toffee",         emoji:"☕", cat:"special",   rating:4.7, badge:"",        base:{"150g":95,  "200g":128, "250g":162}},
+  {id:19, name:"Guava Tangy",           emoji:"🍐", cat:"fruity",    rating:4.3, badge:"",        base:{"150g":80,  "200g":108, "250g":135}},
+  {id:20, name:"Rainbow Sherbet",       emoji:"🌈", cat:"special",   rating:4.6, badge:"new",     base:{"150g":85,  "200g":115, "250g":148}},
+  {id:21, name:"Chikoo Delight",        emoji:"🟫", cat:"classic",   rating:4.4, badge:"",        base:{"150g":80,  "200g":110, "250g":140}},
+  {id:22, name:"Banana Split",          emoji:"🍌", cat:"fruity",    rating:4.5, badge:"",        base:{"150g":85,  "200g":112, "250g":142}},
+  {id:23, name:"Pineapple Punch",       emoji:"🍍", cat:"fruity",    rating:4.3, badge:"",        base:{"150g":78,  "200g":105, "250g":132}},
+  {id:24, name:"Dark Choco Truffle",    emoji:"🎂", cat:"chocolate", rating:4.9, badge:"popular", base:{"150g":110, "200g":148, "250g":185}},
+  {id:25, name:"Thandai Special",       emoji:"🥤", cat:"special",   rating:4.8, badge:"new",     base:{"150g":100, "200g":135, "250g":168}},
+];
+
+const coupons = {WELCOME10:10, FAMILY50:50, NIGHT15:15};
+const cart = [];
+const wishlist = new Set();
+let selRating=0, trackStep=-1, trackTimer=null, allowLeave=false;
+let curFilter='all', curSort='default', curView='grid';
+let activeDisc=0, appliedCpn='';
+const tLabels=['Order Placed 📝','Preparing your scoop 👨‍🍳','Out for Delivery 🛵','Delivered! 🎉'];
+
+// PRODUCTS
+function getData(){
+  let d=[...iceData];
+  if(curFilter!=='all') d=d.filter(x=>x.cat===curFilter);
+  const s=document.getElementById('search-input').value.trim().toLowerCase();
+  if(s) d=d.filter(x=>x.name.toLowerCase().includes(s));
+  if(curSort==='price-asc') d.sort((a,b)=>Object.values(a.base)[0]-Object.values(b.base)[0]);
+  else if(curSort==='price-desc') d.sort((a,b)=>Object.values(b.base)[0]-Object.values(a.base)[0]);
+  else if(curSort==='name') d.sort((a,b)=>a.name.localeCompare(b.name));
+  else if(curSort==='rating') d.sort((a,b)=>b.rating-a.rating);
+  return d;
+}
+
+function renderP(){
+  const grid=document.getElementById('pgrid');
+  const data=getData();
+  grid.className='pgrid'+(curView==='list'?' list-view':'');
+  grid.innerHTML='';
+  if(!data.length){grid.innerHTML='<div class="no-results">🔍 No items found</div>';return;}
+  data.forEach(ic=>{
+    const grams=Object.keys(ic.base);
+    const isWL=wishlist.has(ic.id);
+    const stars='⭐'.repeat(Math.round(ic.rating));
+    const bdg=ic.badge?`<div class="cbadge ${ic.badge}">${ic.badge==='popular'?'🔥 Popular':'✨ New'}</div>`:'';
+    const c=document.createElement('div');
+    c.className='pcard';
+    c.innerHTML=`${bdg}
+      <button class="wlbtn ${isWL?'wled':''}" onclick="toggleWL(${ic.id},this)">${isWL?'❤️':'🤍'}</button>
+      <span class="pemoji">${ic.emoji}</span>
+      <div class="pname">${ic.name}</div>
+      <div class="prating">${stars} ${ic.rating}</div>
+      <div class="gram-sel" id="gs-${ic.id}">${grams.map((g,i)=>`<button class="gbtn${i===0?' active':''}" data-gram="${g}" onclick="selGram(${ic.id},'${g}',this)">${g}</button>`).join('')}</div>
+      <div class="pprice" id="pp-${ic.id}">₹${ic.base[grams[0]]} <span>/ ${grams[0]}</span></div>
+      <div class="pactions">
+        <button class="btn-bowl" onclick="addToCart(${ic.id})">🥣 Add to Bowl</button>
+        <button class="btn-buy" onclick="buyNow(${ic.id})">⚡ Buy Now</button>
+      </div>`;
+    grid.appendChild(c);
+  });
+}
+
+function selGram(id,gram,btn){
+  const ic=iceData.find(x=>x.id===id);
+  document.querySelectorAll(`#gs-${id} .gbtn`).forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById(`pp-${id}`).innerHTML=`₹${ic.base[gram]} <span>/ ${gram}</span>`;
+}
+
+function getSel(id){
+  const ic=iceData.find(x=>x.id===id);
+  const btn=document.querySelector(`#gs-${id} .gbtn.active`);
+  const gram=btn?btn.dataset.gram:Object.keys(ic.base)[0];
+  return{ic,gram,price:ic.base[gram]};
+}
+
+function filterCat(cat,el){
+  curFilter=cat;
+  document.querySelectorAll('.ftab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active'); renderP();
+}
+
+function sortP(){curSort=document.getElementById('sort-sel').value;renderP();}
+
+function setView(v){
+  curView=v;
+  document.getElementById('gbtn').classList.toggle('active',v==='grid');
+  document.getElementById('lbtn').classList.toggle('active',v==='list');
+  renderP();
+}
+
+// WISHLIST
+function toggleWL(id,btn){
+  if(wishlist.has(id)){wishlist.delete(id);btn.textContent='🤍';btn.classList.remove('wled');showToast('Removed from wishlist 💔');}
+  else{wishlist.add(id);btn.textContent='❤️';btn.classList.add('wled');showToast('Added to wishlist ❤️');}
+  renderWL(); updateWLC();
+}
+
+function renderWL(){
+  const g=document.getElementById('wl-grid');
+  if(!wishlist.size){g.innerHTML='<div class="wl-empty">❤️ No favourites yet! Hit the 🤍 heart on any ice cream card.</div>';return;}
+  g.innerHTML='';
+  wishlist.forEach(id=>{
+    const ic=iceData.find(x=>x.id===id);
+    const c=document.createElement('div');
+    c.className='wl-card';
+    c.innerHTML=`<div class="wl-icon">${ic.emoji}</div><div class="wl-name">${ic.name}</div><div class="wl-price">from ₹${Object.values(ic.base)[0]}</div>
+      <button class="btn-wla" onclick="addById(${ic.id})">🥣 Add to Bowl</button>
+      <button class="btn-wlr" onclick="rmWL(${ic.id})">✕ Remove</button>`;
+    g.appendChild(c);
+  });
+}
+
+function rmWL(id){wishlist.delete(id);renderWL();updateWLC();renderP();showToast('Removed from wishlist 💔');}
+
+function addById(id){
+  const ic=iceData.find(x=>x.id===id);
+  const gram=Object.keys(ic.base)[0];const price=ic.base[gram];
+  const ex=cart.find(x=>x.id===id&&x.gram===gram);
+  if(ex){ex.qty++;ex.total=ex.price*ex.qty;}else cart.push({id,name:ic.name,emoji:ic.emoji,gram,price,qty:1,total:price,cartId:Date.now()});
+  renderCart();showToast('Added to bowl 🛒');updateNavC();
+}
+
+function updateWLC(){const b=document.getElementById('wl-count');b.textContent=wishlist.size;b.style.display=wishlist.size?'inline-block':'none';}
+
+// CART
+function addToCart(id){
+  const{ic,gram,price}=getSel(id);
+  const ex=cart.find(x=>x.id===id&&x.gram===gram);
+  if(ex){ex.qty++;ex.total=ex.price*ex.qty;}else cart.push({id,name:ic.name,emoji:ic.emoji,gram,price,qty:1,total:price,cartId:Date.now()});
+  renderCart();showToast('Added to bowl 🛒');updateNavC();
+}
+
+function buyNow(id){addToCart(id);document.getElementById('cart').scrollIntoView({behavior:'smooth'});}
+
+function changeQty(cid,d){
+  const item=cart.find(x=>x.cartId===cid);if(!item)return;
+  item.qty=Math.max(1,item.qty+d);item.total=item.price*item.qty;
+  renderCart();updateNavC();
+}
+
+function removeItem(cid){
+  const idx=cart.findIndex(x=>x.cartId===cid);if(idx>-1)cart.splice(idx,1);
+  renderCart();updateNavC();
+}
+
+function renderCart(){
+  const wrap=document.getElementById('cart-wrap');const footer=document.getElementById('cart-footer');
+  if(!cart.length){wrap.innerHTML='<div class="cart-empty"><span class="big-icon">🍦</span>Your bowl is empty! Add some scoops above.</div>';footer.style.display='none';return;}
+  let sub=0;let html='';
+  cart.forEach(item=>{
+    sub+=item.total;
+    html+=`<div class="citem"><span class="ci-icon">${item.emoji}</span>
+      <div class="ci-info"><div class="ci-name">${item.name}</div><div class="ci-detail">${item.gram}</div></div>
+      <div class="qty-row"><button class="qbtn" onclick="changeQty(${item.cartId},-1)">−</button><span class="qval">${item.qty}</span><button class="qbtn" onclick="changeQty(${item.cartId},1)">+</button></div>
+      <span class="ci-price">₹${item.total}</span>
+      <button class="ci-remove" onclick="removeItem(${item.cartId})">✕</button></div>`;
+  });
+  wrap.innerHTML=html;footer.style.display='block';
+  const disc=appliedCpn?Math.round(sub*activeDisc/100):0;
+  document.getElementById('c-subtotal').textContent='₹'+sub;
+  document.getElementById('c-total').textContent='₹'+(sub-disc);
+  document.getElementById('disc-row').style.display=disc?'flex':'none';
+  document.getElementById('c-disc').textContent='-₹'+disc;
+  document.getElementById('order-thanks').style.display='none';
+}
+
+function updateNavC(){
+  const b=document.getElementById('nav-count');const t=cart.reduce((s,x)=>s+x.qty,0);
+  b.textContent=t;b.style.display=t?'inline-block':'none';
+  if(t){b.style.transform='scale(1.4)';setTimeout(()=>b.style.transform='',300);}
+}
+
+// COUPON
+function applyCoupon(){
+  const code=document.getElementById('coupon-in').value.trim().toUpperCase();
+  const msg=document.getElementById('cpn-msg');
+  if(coupons[code]!==undefined){
+    activeDisc=coupons[code];appliedCpn=code;
+    msg.className='cpn-msg ok';msg.textContent=`✅ "${code}" applied! ${activeDisc}% off`;
+    showToast(`Coupon applied! ${activeDisc}% off 🎉`);
+  }else{activeDisc=0;appliedCpn='';msg.className='cpn-msg err';msg.textContent='❌ Invalid coupon code.';}
+  renderCart();
+}
+
+function applyCode(code){
+  document.getElementById('coupon-in').value=code;
+  document.getElementById('cart').scrollIntoView({behavior:'smooth'});
+  showToast(`Coupon "${code}" ready — go apply it! 🎁`);
+}
+
+// PAYMENT
+function selectPay(t){
+  document.querySelectorAll('.popt').forEach(e=>e.classList.remove('sel'));
+  document.getElementById('pay-'+t).classList.add('sel');
+}
+
+function placeOrder(){
+  if(!cart.length){showToast('Your bowl is empty! 🍦');return;}
+  cart.length=0;activeDisc=0;appliedCpn='';
+  document.getElementById('coupon-in').value='';document.getElementById('cpn-msg').textContent='';
+  renderCart();updateNavC();
+  document.getElementById('cart-footer').style.display='block';
+  document.getElementById('cart-wrap').innerHTML='';
+  document.getElementById('order-thanks').style.display='block';
+  showToast('Order placed successfully 🎉');
+  startTracking();
+  document.getElementById('tracking').scrollIntoView({behavior:'smooth'});
+}
+
+// TRACKING
+function resetTracking(){
+  clearTimeout(trackTimer);trackStep=-1;
+  for(let i=0;i<=3;i++)document.getElementById('step-'+i).classList.remove('done');
+  document.getElementById('tracking-status').textContent='';
+}
+
+function startTracking(){resetTracking();runStep();}
+
+function runStep(){
+  if(trackStep>=3)return;
+  trackStep++;
+  for(let i=0;i<=3;i++)document.getElementById('step-'+i).classList.toggle('done',i<=trackStep);
+  document.getElementById('tracking-status').textContent=tLabels[trackStep];
+  if(trackStep<3)trackTimer=setTimeout(runStep,5000);
+  else document.getElementById('tracking-status').textContent='✅ '+tLabels[3]+' Enjoy your treat!';
+}
+
+// FEEDBACK
+function setRating(val){
+  selRating=val;
+  document.querySelectorAll('.star').forEach((s,i)=>s.classList.toggle('filled',i<val));
+}
+
+function submitFeedback(){
+  const text=document.getElementById('fb-text').value.trim();
+  const name=document.getElementById('fb-name').value.trim()||'Anonymous';
+  if(!selRating){showToast('Please select a rating ⭐');return;}
+  if(!text){showToast('Please write a review 📝');return;}
+  const now=new Date().toLocaleString('en-IN',{hour:'2-digit',minute:'2-digit',day:'numeric',month:'short'});
+  const c=document.createElement('div');c.className='rcard';
+  c.innerHTML=`<div class="r-head"><div class="r-author">👤 ${name}</div><div class="r-stars">${'⭐'.repeat(selRating)}</div></div><div class="r-text">${text}</div><div class="r-time">${now}</div>`;
+  document.getElementById('reviews-list').prepend(c);
+  selRating=0;document.querySelectorAll('.star').forEach(s=>s.classList.remove('filled'));
+  document.getElementById('fb-text').value='';document.getElementById('fb-name').value='';
+  showToast('Thank you for your feedback! 💖');
+}
+
+// CONTACT
+function sendContact(){
+  const name=document.getElementById('cf-name').value.trim();
+  const msg=document.getElementById('cf-msg').value.trim();
+  if(!name||!msg){showToast('Please fill in required fields 📝');return;}
+  ['cf-name','cf-phone','cf-msg'].forEach(id=>document.getElementById(id).value='');
+  showToast("Message sent! We'll get back to you 📨");
+}
+
+// TOAST
+function showToast(msg){
+  const c=document.getElementById('toast-container');
+  const t=document.createElement('div');t.className='toast';t.textContent=msg;c.appendChild(t);
+  setTimeout(()=>{t.classList.add('hiding');setTimeout(()=>t.remove(),400);},3000);
+}
+
+// SEARCH
+document.getElementById('search-input').addEventListener('input',function(){
+  renderP();
+  if(this.value.trim())document.getElementById('icecreams').scrollIntoView({behavior:'smooth'});
+});
+
+// SCROLL
+window.addEventListener('scroll',()=>{
+  document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>30);
+  document.getElementById('scroll-top').classList.toggle('show',window.scrollY>400);
+  highlightNav();
+});
+
+function highlightNav(){
+  const secs=['home','icecreams','offers','wishlist','cart','tracking','feedback','contact'];
+  let cur='';
+  secs.forEach(id=>{const el=document.getElementById(id);if(!el)return;const r=el.getBoundingClientRect();if(r.top<=100&&r.bottom>100)cur=id;});
+  document.querySelectorAll('.nav-links a').forEach(a=>a.classList.toggle('active',a.dataset.section===cur));
+}
+
+// EXIT
+const overlay=document.getElementById('exit-overlay');
+window.addEventListener('beforeunload',e=>{if(!allowLeave){e.preventDefault();e.returnValue='';overlay.classList.add('open');return '';}});
+function stayOnPage(){overlay.classList.remove('open');allowLeave=false;}
+function leaveForReal(){allowLeave=true;overlay.classList.remove('open');setTimeout(()=>{allowLeave=false;},2000);}
+
+// INIT
+renderP();
+</script>
+</body>
+</html>
